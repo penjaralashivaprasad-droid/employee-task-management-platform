@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container mt-4">
+    <h2 class="mb-3">Reports</h2>
+
+    <a href="{% url 'core:export_tasks_csv' %}"
+       class="btn btn-primary mb-3">
+        ⬇ Download Tasks CSV
+    </a>
+
+    <div class="card">
+        <div class="card-header">
+            Generated Reports
+        </div>
+        <ul class="list-group list-group-flush">
+            {% for report in reports %}
+                <li class="list-group-item">
+                    {{ report.report_type }} |
+                    {{ report.created_at|date:"d M Y H:i" }}
+                </li>
+            {% empty %}
+                <li class="list-group-item text-muted">
+                    No reports generated yet
+                </li>
+            {% endfor %}
+        </ul>
+    </div>
+</div>
+{% endblock %}

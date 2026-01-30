@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Signup</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+        }
+
+        .signup-container {
+            width: 350px;
+            margin: 80px auto;
+            padding: 30px;
+            background: #ffffff;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 10px;
+            margin: 8px 0;
+            box-sizing: border-box;
+        }
+
+        button {
+            width: 100%;
+            padding: 10px;
+            background: #28a745;
+            color: white;
+            border: none;
+            cursor: pointer;
+            border-radius: 4px;
+        }
+
+        button:hover {
+            background: #218838;
+        }
+
+        .error {
+            color: red;
+            font-size: 0.9em;
+            margin-top: 5px;
+        }
+
+        .link {
+            text-align: center;
+            margin-top: 15px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="signup-container">
+    <h2>Signup</h2>
+
+    <form method="post" novalidate>
+        {% csrf_token %}
+
+        <!-- Username -->
+        <input type="text" name="username" placeholder="Username" value="{{ form.username.value|default_if_none:'' }}" required>
+        {% if form.username.errors %}
+            <div class="error">{{ form.username.errors.0 }}</div>
+        {% endif %}
+
+        <!-- Email -->
+        <input type="email" name="email" placeholder="Email" value="{{ form.email.value|default_if_none:'' }}" required>
+        {% if form.email.errors %}
+            <div class="error">{{ form.email.errors.0 }}</div>
+        {% endif %}
+
+        <!-- Password1 -->
+        <input type="password" name="password1" placeholder="Password" required>
+        {% if form.password1.errors %}
+            <div class="error">{{ form.password1.errors.0 }}</div>
+        {% endif %}
+
+        <!-- Password2 -->
+        <input type="password" name="password2" placeholder="Confirm Password" required>
+        {% if form.password2.errors %}
+            <div class="error">{{ form.password2.errors.0 }}</div>
+        {% endif %}
+
+        <!-- Role -->
+        <select name="role" required>
+            <option value="">Select Role</option>
+            {% for key, value in form.fields.role.choices %}
+                <option value="{{ key }}" {% if form.role.value == key %}selected{% endif %}>{{ value }}</option>
+            {% endfor %}
+        </select>
+        {% if form.role.errors %}
+            <div class="error">{{ form.role.errors.0 }}</div>
+        {% endif %}
+
+        <!-- Department (optional) -->
+        <input type="text" name="department" placeholder="Department (optional)" value="{{ form.department.value|default_if_none:'' }}">
+        {% if form.department.errors %}
+            <div class="error">{{ form.department.errors.0 }}</div>
+        {% endif %}
+
+        <button type="submit">Signup</button>
+
+        <!-- General errors/messages -->
+        {% if messages %}
+            {% for message in messages %}
+                <p class="error">{{ message }}</p>
+            {% endfor %}
+        {% endif %}
+    </form>
+
+    <div class="link">
+        <a href="{% url 'login' %}">Already have an account? Login</a>
+    </div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Create Task</title>
+</head>
+<body>
+
+<h2>Create Task</h2>
+
+<p>
+    <a href="{% url 'task_list' %}">Back to Task List</a>
+</p>
+
+<form method="post">
+    {% csrf_token %}
+
+    <p>
+        <label>Title:</label><br>
+        {{ form.title }}
+    </p>
+
+    <p>
+        <label>Description:</label><br>
+        {{ form.description }}
+    </p>
+
+    <p>
+        <label>Project:</label><br>
+        {{ form.project }}
+    </p>
+
+    <p>
+        <label>Assigned To:</label><br>
+        {{ form.assigned_to }}
+    </p>
+
+    <p>
+        <label>Priority:</label><br>
+        {{ form.priority }}
+    </p>
+
+    <p>
+        <label>Status:</label><br>
+        {{ form.status }}
+    </p>
+
+    <p>
+        <label>Deadline:</label><br>
+        {{ form.deadline }}
+    </p>
+
+    <button type="submit">Create Task</button>
+</form>
+
+</body>
+</html>

@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% load json_script %}
+
+{% block content %}
+<div class="container mt-4">
+    <h2 class="mb-4">Admin Dashboard</h2>
+
+    <div class="card shadow-sm">
+        <div class="card-body">
+            <h5 class="card-title">Tasks by Status</h5>
+
+            {% if labels|length > 0 %}
+                <canvas id="taskChart" height="120"></canvas>
+            {% else %}
+                <p class="text-muted">No task data available.</p>
+            {% endif %}
+        </div>
+    </div>
+</div>
+
+<!-- Safely inject JSON -->
+{{ labels|json_script:"task-labels" }}
+{{ values|json_script:"task-values" }}
+
+
+<script src="{% static 'core/js/dashboard.js' %}"></script>
+
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    const labelsEl = document.getElementById('task-labels');
+    const valuesEl = document.getElementById('task-values');
+    const canvas = document.getElementById('taskChart');
+
+    if (!labelsEl || !valuesEl || !canvas) return;
+
+    const labels = JSON.parse(labelsEl.textContent);
+    const values = JSON.parse(valuesEl.textContent);
+
+    new Chart(canvas.getContext('2d'), {
+        type: 'pie',
+        data: {
+            labels: labels,
+            datasets: [{
+                data: values
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: {
+                    position: 'bottom'
+                }
+            }
+        }
+    });
+});
+</script>
+{% endblock %}

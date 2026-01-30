@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Task List</title>
+</head>
+<body>
+
+<h2>Task List</h2>
+
+<p>
+    Logged in as: {{ request.user.username }} ({{ request.user.role }})
+    | <a href="{% url 'dashboard' %}">Dashboard</a>
+    | <a href="{% url 'logout' %}">Logout</a>
+</p>
+
+{% if request.user.role in "ADMIN MANAGER" %}
+    <p><a href="{% url 'task_create' %}">+ Create New Task</a></p>
+{% endif %}
+
+<table border="1" cellpadding="8">
+    <tr>
+        <th>Title</th>
+        <th>Project</th>
+        <th>Assigned To</th>
+        <th>Priority</th>
+        <th>Status</th>
+        <th>Deadline</th>
+        <th>Action</th>
+    </tr>
+
+    {% for task in tasks %}
+    <tr>
+        <td>{{ task.title }}</td>
+        <td>{{ task.project.name }}</td>
+        <td>{{ task.assigned_to.username }}</td>
+        <td>{{ task.priority }}</td>
+        <td>{{ task.status }}</td>
+        <td>{{ task.deadline }}</td>
+        <td>
+            {% if request.user == task.assigned_to or request.user.role != 'EMPLOYEE' %}
+                <a href="{% url 'task_update_status' task.id %}">Update Status</a>
+            {% else %}
+                ---
+            {% endif %}
+        </td>
+    </tr>
+    {% empty %}
+    <tr>
+        <td colspan="7">No tasks found.</td>
+    </tr>
+    {% endfor %}
+</table>
+
+</body>
+</html>

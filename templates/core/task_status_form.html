@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Update Task Status</title>
+</head>
+<body>
+
+<h2>Update Task Status</h2>
+
+<p>
+    <strong>Task:</strong> {{ task.title }} <br>
+    <strong>Current Status:</strong> {{ task.status }}
+</p>
+
+<p>
+    <a href="{% url 'task_list' %}">Back to Task List</a>
+</p>
+
+<form method="post">
+    {% csrf_token %}
+
+    <p>
+        <label>New Status:</label><br>
+        <select name="status" required>
+            {% for key, value in task.STATUS_CHOICES %}
+                <option value="{{ key }}" {% if key == task.status %}selected{% endif %}>
+                    {{ value }}
+                </option>
+            {% endfor %}
+        </select>
+    </p>
+
+    <button type="submit">Update Status</button>
+</form>
+
+</body>
+</html>

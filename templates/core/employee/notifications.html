@@ -1,0 +1,12 @@
+<h2>My Notifications</h2>
+
+<ul>
+{% for n in notifications %}
+    <li>
+        {{ n.message }}
+        <small>({{ n.created_at }})</small>
+    </li>
+{% empty %}
+    <li>No notifications</li>
+{% endfor %}
+</ul>
